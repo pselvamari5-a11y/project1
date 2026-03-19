@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Moon and Sun Gallery</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #1a1a1a;
+            color: white;
+            margin: 0;
+            text-align: center;
+        }
+
+        nav {
+            background-color: #000;
+            padding: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 20px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        nav a:hover { color: #007bff; }
+
+        .gallery-section {
+            display: none; 
+            padding: 40px 20px;
+            max-width: 900px;
+            margin: 0 auto;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .active-section { display: grid; }
+
+        .gallery-item {
+            height: 200px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid #444;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: 0.4s;
+        }
+
+        .gallery-item:hover img { transform: scale(1.1); }
+
+        #slider {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95);
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        #slider img {
+            max-width: 85%; max-height: 75%;
+            border: 4px solid white;
+        }
+
+        .controls { margin-top: 20px; }
+        
+        button {
+            padding: 10px 25px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 0 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a onclick="showGallery('moon')">Moon Gallery</a>
+        <a onclick="showGallery('sun')">Sun Gallery</a>
+    </nav>
+
+    <h1 id="page-title">Moon Gallery</h1>
+
+    <!-- Nature was changed to Moon -->
+    <div id="moon" class="gallery-section active-section"></div>
+
+    <!-- Architecture was changed to Sun -->
+    <div id="sun" class="gallery-section"></div>
+
+    <div id="slider">
+        <img id="main-img" src="">
+        <div class="controls">
+            <button onclick="prev()">Previous</button>
+            <button onclick="closeSlider()">Close</button>
+            <button onclick="next()">Next</button>
+        </div>
+    </div>
+
+    <script>
+        // 1. Your Moon Images
+        const MoonImages = [
+            "C:/Users/ELCOT/OneDrive/selva/m1.jpeg", "C:/Users/ELCOT/OneDrive/selva/m2.jpeg",
+            "C:/Users/ELCOT/OneDrive/selva/m3.jpeg", "C:/Users/ELCOT/OneDrive/selva/m4.jpeg",
+            "C:/Users/ELCOT/OneDrive/selva/m5.jpeg", "C:/Users/ELCOT/OneDrive/selva/m6.jpeg"
+        ];
+
+        // 2. Your Sun Images (Fixed path slashes)
+        const SunImages = [
+            "C:/Users/ELCOT/OneDrive/selva/s1.jpeg", "C:/Users/ELCOT/OneDrive/selva/s2.jpeg",
+            "C:/Users/ELCOT/OneDrive/selva/s3.jpeg", "C:/Users/ELCOT/OneDrive/selva/s4.jpeg",
+            "C:/Users/ELCOT/OneDrive/selva/s5.jpeg", "C:/Users/ELCOT/OneDrive/selva/s6.jpeg"
+        ];
+
+        let currentList = MoonImages; 
+        let index = 0;
+
+        function buildGallery(list, containerId) {
+            const container = document.getElementById(containerId);
+            list.forEach((path, i) => {
+                let div = document.createElement('div');
+                div.className = 'gallery-item';
+                div.innerHTML = `<img src="${path}" onclick="openSlider(${i}, '${containerId}')">`;
+                container.appendChild(div);
+            });
+        }
+
+        // Initialize both with your new lists
+        buildGallery(MoonImages, 'moon');
+        buildGallery(SunImages, 'sun');
+
+        function showGallery(id) {
+            // Hide all sections
+            document.querySelectorAll('.gallery-section').forEach(sec => sec.classList.remove('active-section'));
+            // Show the clicked one
+            document.getElementById(id).classList.add('active-section');
+            // Update Title
+            document.getElementById('page-title').innerText = id.charAt(0).toUpperCase() + id.slice(1) + " Gallery";
+            // Update the list used for the slider
+            currentList = (id === 'moon') ? MoonImages : SunImages;
+        }
+
+        function openSlider(i, type) {
+            index = i;
+            currentList = (type === 'moon') ? MoonImages : SunImages;
+            updateImage();
+            document.getElementById('slider').style.display = "flex";
+        }
+
+        function closeSlider() { document.getElementById('slider').style.display = "none"; }
+        function updateImage() { document.getElementById('main-img').src = currentList[index]; }
+        
+        function next() {
+            index = (index + 1) % currentList.length;
+            updateImage();
+        }
+
+        function prev() {
+            index = (index - 1 + currentList.length) % currentList.length;
+            updateImage();
+        }
+    </script>
+</body>
+</html>

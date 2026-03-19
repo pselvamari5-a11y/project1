@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selvamari P | Professional Portfolio</title>
+    <style>
+        /* --- 1. GLOBAL STYLES & BLUE THEME --- */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            background-color: #030a1c; 
+            color: #d6e0f0;
+            scroll-behavior: smooth;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 10%;
+            background: rgba(0, 0, 0, 0.9);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid #007bff;
+        }
+
+        .logo { font-size: 22px; font-weight: bold; color: #007bff; letter-spacing: 1px; }
+        nav div a { color: white; text-decoration: none; margin-left: 20px; font-size: 14px; transition: 0.3s; }
+        nav div a:hover { color: #007bff; text-shadow: 0 0 10px #007bff; }
+
+        section { padding: 80px 10%; border-bottom: 1px solid #1a2a44; }
+
+        h2 { 
+            display: inline-block;
+            color: #ffffff; 
+            position: relative;
+            padding-bottom: 10px;
+            margin-bottom: 40px;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 5px;
+            background-color: #007bff;
+            border-radius: 5px;
+        }
+
+        /* --- 2. CARDS & BOXES --- */
+        .profile-container { display: flex; gap: 40px; align-items: center; flex-wrap: wrap; }
+        #profile-pic-container {
+            width: 200px; height: 200px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid #007bff;
+            box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+        }
+        #profile-pic-container img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .card, .box {
+            background: #101c31;
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid #1a2a44;
+            transition: 0.3s;
+        }
+        .card:hover, .box:hover { border-color: #007bff; transform: translateY(-5px); }
+        .card h3, .box h3 { margin-top: 0; color: #007bff; }
+
+        /* --- 3. TALENT TABLE --- */
+        .talent-card {
+            background: #101c31;
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid #1a2a44;
+            overflow-x: auto;
+        }
+
+        .talent-table { width: 100%; border-collapse: collapse; }
+        .talent-table th, .talent-table td { border: 1px solid #1a2a44; padding: 20px; text-align: left; }
+        .talent-table th { background: #0a1428; color: #007bff; }
+
+        /* --- 4. GALLERY & SLIDER --- */
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        .gallery-item { height: 200px; border-radius: 8px; overflow: hidden; cursor: pointer; border: 1px solid #1a2a44; transition: 0.3s; }
+        .gallery-item:hover { border-color: #007bff; transform: scale(1.02); }
+        
+        #slider {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95); flex-direction: column; justify-content: center; align-items: center; z-index: 2000;
+        }
+        #slider img { max-width: 85%; max-height: 75%; border: 3px solid #007bff; border-radius: 5px; }
+
+        .tab-btn { background: #333; color: white; border: none; padding: 10px 20px; cursor: pointer; border-radius: 5px; margin: 5px; }
+        .tab-btn.active { background: #007bff; color: white; font-weight: bold; }
+
+        footer { padding: 40px 10%; background: #000; text-align: center; border-top: 2px solid #007bff; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">SELVAMARI P</div>
+        <div>
+            <a href="#profile">Profile</a>
+            <a href="#technical">Skills</a>
+            <a href="#talent">Talent</a>
+            <a href="#projects">Work</a>
+            <a href="#education">Education</a>
+        </div>
+    </nav>
+
+    <section id="profile">
+        <h2>About Me</h2>
+        <div class="profile-container">
+            <div id="profile-pic-container">
+                <img src="C:\Users\ELCOT\OneDrive\selva\m8.jpeg" alt="Profile Image">
+            </div>
+            <div class="profile-text">
+                <h3>Hi, I'm Selvamari P</h3>
+                <p>I am a college student. This is my portfolio. I am good at speaking and talking with people who understand me. I would like to say that I will try my best.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="technical">
+        <h2>Technical Learning</h2>
+        <div class="grid-container">
+            <div class="box">
+                <h3>HTML5</h3>
+                <ol>
+                    <li>HTML is Hyper text Markup Language.</li>
+                    <li>It is the basic for Frontend Development.</li>
+                    <li>It is simple and make it easier to understand.</li>
+                </ol>
+            </div>
+            <div class="box">
+                <h3>CSS3</h3>
+                <ul>
+                    <li>CSS is a Cascading Style sheets.</li>
+                    <li>It is different kinds of colors, animation, different shapes in images.</li>
+                    <li>It is not so difficult but that makes you do the whole website.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="talent">
+        <h2>Talent Philosophy</h2>
+        <div class="talent-card">
+            <table class="talent-table">
+                <tr>
+                    <th>Skills</th>
+                    <td><strong>Handwriting</strong></td>
+                    <td><strong>Speak</strong></td>
+                </tr>
+                <tr>
+                    <th>How to use it</th>
+                    <td>A good handwriting that makes you a good thinker.</td>
+                    <td>Speak is the best weapon in everyone's life.</td>
+                </tr>
+                <tr>
+                    <th>Chances</th>
+                    <td>Writing has no chance that means it is your only chance.</td>
+                    <td>In speaking terms there is no time for us we get our chance in that speech.</td>
+                </tr>
+                <tr>
+                    <th>Fear of losing</th>
+                    <td>A hand is very important we need to protect the hand like a whole world.</td>
+                    <td>No speak that makes you perfect only you speak that makes you perfect.</td>
+                </tr>
+            </table>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2>My Work</h2>
+        <div style="margin-bottom: 20px;">
+            <button class="tab-btn active" onclick="switchGallery('moon', event)">Moon Gallery</button>
+            <button class="tab-btn" onclick="switchGallery('sun', event)">Sun Gallery</button>
+        </div>
+        <div id="gallery-container" class="gallery-grid"></div>
+    </section>
+
+    <section id="education">
+        <h2>College & Education</h2>
+        <div class="card" style="margin-bottom: 20px;">
+            <h3>Thiagarajar College</h3>
+            <p>Bachelor of Computer Science | Tamil Nadu, India</p>
+        </div>
+        <div class="grid-container">
+            <div class="card"><h4>10th Grade</h4><p>90%</p></div>
+            <div class="card"><h4>12th Grade</h4><p>88%</p></div>
+            <div class="card"><h4>Current Semester</h4><p>GPA: 7.0</p></div>
+        </div>
+    </section>
+
+    <!-- Full Screen Image Slider -->
+    <div id="slider">
+        <img id="main-img" src="">
+        <div style="margin-top: 20px;">
+            <button class="tab-btn" onclick="prev()">❮ Prev</button>
+            <button class="tab-btn" style="background: #d32f2f;" onclick="closeSlider()">Close</button>
+            <button class="tab-btn" onclick="next()">Next ❯</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Selvamari P. All Rights Reserved.</p>
+        <p>Contact: selva.com</p>
+    </footer>
+
+    <script>
+        const MoonImages = [
+            "C:/Users/ELCOT/OneDrive/selva/m1.jpeg", 
+            "C:/Users/ELCOT/OneDrive/selva/m2.jpeg",
+            "C:/Users/ELCOT/OneDrive/selva/m3.jpeg", 
+            "C:/Users/ELCOT/OneDrive/selva/m4.jpeg",
+            "C:/Users/ELCOT/OneDrive/selva/m5.jpeg", 
+            "C:/Users/ELCOT/OneDrive/selva/m6.jpeg"
+        ];
+        const SunImages = [
+            "C:/Users/ELCOT/OneDrive/selva/s1.jpeg", 
+            "C:/Users/ELCOT/OneDrive/selva/s2.jpeg",
+            "C:/Users/ELCOT/OneDrive/selva/s3.jpeg", 
+            "C:/Users/ELCOT/OneDrive/selva/s4.jpeg",
+            "C:/Users/ELCOT/OneDrive/selva/s5.jpeg",
+            "C:/Users/ELCOT/OneDrive/selva/s6.jpeg"
+        ];
+
+        let currentList = MoonImages;
+        let index = 0;
+
+        function renderGallery(list) {
+            const container = document.getElementById('gallery-container');
+            container.innerHTML = "";
+            list.forEach((path, i) => {
+                const item = document.createElement('div');
+                item.className = 'gallery-item';
+                item.innerHTML = `<img src="${path}" onclick="openSlider(${i})" style="width:100%;height:100%;object-fit:cover;">`;
+                container.appendChild(item);
+            });
+        }
+
+        function switchGallery(type, event) {
+            currentList = (type === 'moon') ? MoonImages : SunImages;
+            renderGallery(currentList);
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        function openSlider(i) {
+            index = i;
+            document.getElementById('main-img').src = currentList[index];
+            document.getElementById('slider').style.display = "flex";
+        }
+
+        function closeSlider() { document.getElementById('slider').style.display = "none"; }
+        function next() { index = (index + 1) % currentList.length; document.getElementById('main-img').src = currentList[index]; }
+        function prev() { index = (index - 1 + currentList.length) % currentList.length; document.getElementById('main-img').src = currentList[index]; }
+
+        // Start with Moon Gallery visible
+        renderGallery(MoonImages);
+    </script>
+</body>
+</html>
